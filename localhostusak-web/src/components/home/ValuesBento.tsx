@@ -26,7 +26,7 @@ export const ValuesBento: React.FC = () => {
         <div className="bento-grid">
           {values.map((val, idx) => {
             const isWide = idx === 0 || idx === 3 || idx % 3 === 0;
-            const tags = val.tags ? val.tags.split(',').map((t) => t.trim()) : [];
+            const tags = val.tags ? val.tags.split(',').map((t) => t.trim()).filter(Boolean) : [];
 
             return (
               <div

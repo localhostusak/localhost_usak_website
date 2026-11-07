@@ -346,36 +346,39 @@ export const EventTemplateAssistant: React.FC = () => {
         })
       }
 
-      // 9. Tags
+      // 9. Tags (opsiyonel)
+      const fieldsState = getFields()
+      const existingTagsCount = fieldsState['tags']?.rows?.length || 0
+
+      // Clear existing tag rows
+      for (let i = existingTagsCount - 1; i >= 0; i--) {
+        dispatchFields({
+          type: 'REMOVE_ROW',
+          path: 'tags',
+          rowIndex: i,
+        })
+      }
+
       if (Array.isArray(eventToApply.tags) && eventToApply.tags.length > 0) {
-        const fieldsState = getFields()
-        const existingTagsCount = fieldsState['tags']?.rows?.length || 0
+        const validTags = eventToApply.tags
+          .map((t) => (typeof t === 'string' ? t : t?.tag))
+          .filter((tagVal): tagVal is string => typeof tagVal === 'string' && tagVal.trim().length > 0)
 
-        // Clear existing tag rows
-        for (let i = existingTagsCount - 1; i >= 0; i--) {
+        // Add new tag rows (subFieldState anahtarları satır içi göreceli olmalı)
+        validTags.forEach((tagVal, idx) => {
           dispatchFields({
-            type: 'REMOVE_ROW',
+            type: 'ADD_ROW',
             path: 'tags',
-            rowIndex: i,
-          })
-        }
-
-        // Add new tag rows
-        eventToApply.tags.forEach((t, idx) => {
-          if (t && t.tag) {
-            dispatchFields({
-              type: 'ADD_ROW',
-              path: 'tags',
-              rowIndex: idx,
-              subFieldState: {
-                [`tags.${idx}.tag`]: {
-                  value: t.tag,
-                  initialValue: t.tag,
-                  valid: true,
-                },
+            rowIndex: idx,
+            subFieldState: {
+              tag: {
+                value: tagVal,
+                initialValue: tagVal,
+                passesCondition: true,
+                valid: true,
               },
-            })
-          }
+            },
+          })
         })
       }
 

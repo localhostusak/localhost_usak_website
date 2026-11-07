@@ -68,7 +68,9 @@ export const EventSpotlight: React.FC = () => {
   const eventLocation = upcomingEvent.location || 'Mekan yakında duyurulacak';
   const eventMapUrl = upcomingEvent.mapUrl;
   const mapHref = getMapHref(eventMapUrl, eventLocation);
-  const eventTags = upcomingEvent.tags || [];
+  const eventTags = (upcomingEvent.tags || []).filter(
+    (tag): tag is string => typeof tag === 'string' && tag.trim().length > 0
+  );
 
   const handleDownloadICS = () => {
     downloadICS({
@@ -170,13 +172,15 @@ export const EventSpotlight: React.FC = () => {
               </div>
 
               {/* Agenda Tags */}
-              <div className="agenda-tags">
-                {eventTags.map((tag, idx) => (
-                  <span key={idx} className="agenda-tag">
-                    {tag.startsWith('#') ? tag : `#${tag}`}
-                  </span>
-                ))}
-              </div>
+              {eventTags.length > 0 && (
+                <div className="agenda-tags">
+                  {eventTags.map((tag, idx) => (
+                    <span key={idx} className="agenda-tag">
+                      {tag.startsWith('#') ? tag : `#${tag}`}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Right Countdown & Action Card */}

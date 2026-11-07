@@ -116,13 +116,15 @@ export const EventSpotlightCard: React.FC<EventSpotlightCardProps> = ({ event, e
             )}
           </div>
 
-          {event.tags && (
+          {event.tags && event.tags.length > 0 && (
             <div className="agenda-tags">
-              {event.tags.map((tag, idx) => (
-                <span key={idx} className="agenda-tag">
-                  {tag}
-                </span>
-              ))}
+              {event.tags
+                .filter((tag): tag is string => typeof tag === 'string' && tag.trim().length > 0)
+                .map((tag, idx) => (
+                  <span key={idx} className="agenda-tag">
+                    {tag.startsWith('#') ? tag : `#${tag}`}
+                  </span>
+                ))}
             </div>
           )}
         </div>

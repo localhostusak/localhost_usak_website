@@ -274,7 +274,7 @@ export interface Event {
    */
   recapUrl?: string | null;
   /**
-   * Etiketler (Örn: #WebDev, #AIAgents)
+   * Etiketler — Opsiyonel (Örn: #WebDev, #AIAgents)
    */
   tags?:
     | {

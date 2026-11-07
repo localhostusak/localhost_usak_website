@@ -152,6 +152,16 @@ export const Events: CollectionConfig = {
     {
       name: 'tags',
       type: 'array',
+      hooks: {
+        beforeChange: [
+          ({ value }) => {
+            if (!Array.isArray(value)) return value
+            return value.filter(
+              (row) => typeof row?.tag === 'string' && row.tag.trim().length > 0,
+            )
+          },
+        ],
+      },
       fields: [
         {
           name: 'tag',
@@ -159,7 +169,7 @@ export const Events: CollectionConfig = {
         },
       ],
       admin: {
-        description: 'Etiketler (Örn: #WebDev, #AIAgents)',
+        description: 'Etiketler — Opsiyonel (Örn: #WebDev, #AIAgents)',
       },
     },
     {

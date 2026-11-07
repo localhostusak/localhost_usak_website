@@ -58,7 +58,12 @@ export function normalizeEventDoc(doc: any): EventItem {
     imageUrl: normalizeMediaUrl(doc.coverImage, doc.imageUrl),
     whatsappLink: configuredUrl(doc.whatsappLink) ? doc.whatsappLink : undefined,
     recapUrl: configuredUrl(doc.recapUrl) ? doc.recapUrl : undefined,
-    tags: Array.isArray(doc.tags) ? doc.tags.map((t: any) => (typeof t === 'string' ? t : t.tag || t.name)) : [],
+    tags: Array.isArray(doc.tags)
+      ? doc.tags
+          .map((t: any) => (typeof t === 'string' ? t : t?.tag || t?.name))
+          .filter((t: unknown): t is string => typeof t === 'string' && t.trim().length > 0)
+          .map((t: string) => t.trim())
+      : [],
     createdAt: doc.createdAt || new Date().toISOString(),
   };
 }
@@ -135,7 +140,11 @@ export async function fetchCareers(): Promise<CareerItem[]> {
     workMode: doc.workMode || 'remote',
     schedule: doc.schedule || 'fulltime',
     description: typeof doc.description === 'string' ? doc.description : (doc.description?.root?.children?.[0]?.children?.[0]?.text || ''),
-    technologies: Array.isArray(doc.technologies) ? doc.technologies.map((t: any) => (typeof t === 'string' ? t : t.name)) : [],
+    technologies: Array.isArray(doc.technologies)
+      ? doc.technologies
+          .map((t: any) => (typeof t === 'string' ? t : t?.name))
+          .filter((t: unknown): t is string => typeof t === 'string' && t.trim().length > 0)
+      : [],
     applyUrl: doc.applyUrl,
     contact: doc.contact,
     postedBy: doc.postedBy || '',
@@ -156,11 +165,19 @@ export async function fetchProjects(): Promise<ProjectItem[]> {
     name: doc.name,
     description: doc.description || '',
     type: doc.type || 'showcase',
-    technologies: Array.isArray(doc.technologies) ? doc.technologies.map((t: any) => (typeof t === 'string' ? t : t.name)) : [],
+    technologies: Array.isArray(doc.technologies)
+      ? doc.technologies
+          .map((t: any) => (typeof t === 'string' ? t : t?.name))
+          .filter((t: unknown): t is string => typeof t === 'string' && t.trim().length > 0)
+      : [],
     owner: doc.owner || '',
     teamSize: doc.teamSize || 1,
     teamMax: doc.teamMax,
-    rolesNeeded: Array.isArray(doc.rolesNeeded) ? doc.rolesNeeded.map((r: any) => (typeof r === 'string' ? r : r.role)) : [],
+    rolesNeeded: Array.isArray(doc.rolesNeeded)
+      ? doc.rolesNeeded
+          .map((r: any) => (typeof r === 'string' ? r : r?.role))
+          .filter((r: unknown): r is string => typeof r === 'string' && r.trim().length > 0)
+      : [],
     githubUrl: doc.githubUrl,
     demoUrl: doc.demoUrl,
     imageUrl: normalizeMediaUrl(doc.coverImage, doc.imageUrl),

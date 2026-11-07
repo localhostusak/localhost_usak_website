@@ -100,11 +100,13 @@ export const EventCard: React.FC<EventCardProps> = ({ event, eventType }) => {
 
         {event.tags && event.tags.length > 0 && (
           <div className="agenda-tags" style={{ marginTop: '0.75rem' }}>
-            {event.tags.map((tag, idx) => (
-              <span key={idx} className="agenda-tag">
-                {tag}
-              </span>
-            ))}
+            {event.tags
+              .filter((tag): tag is string => typeof tag === 'string' && tag.trim().length > 0)
+              .map((tag, idx) => (
+                <span key={idx} className="agenda-tag">
+                  {tag.startsWith('#') ? tag : `#${tag}`}
+                </span>
+              ))}
           </div>
         )}
       </div>

@@ -21,7 +21,7 @@ export const PersonaCards: React.FC = () => {
         <div className="grid-4">
           {personas.map((persona, index) => {
             const tags = persona.tags
-              ? persona.tags.split(',').map((t) => t.trim())
+              ? persona.tags.split(',').map((t) => t.trim()).filter(Boolean)
               : [];
 
             return (
