@@ -17,6 +17,7 @@ import { EventsPage } from './pages/EventsPage';
 import { CareersPage } from './pages/CareersPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { SponsorsPage } from './pages/SponsorsPage';
+import { TeamPage } from './pages/TeamPage';
 import { AdminPage } from './pages/AdminPage';
 import { KvkkPage } from './pages/KvkkPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -30,6 +31,7 @@ import './styles/components.css';
 import './styles/glassmorphism-theme.css';
 import './styles/animations.css';
 import './styles/subpages.css';
+import './styles/team.css';
 import './styles/whatsapp-rules-modal.css';
 import './styles/kvkk.css';
 
@@ -94,6 +96,7 @@ const AppContent: React.FC = () => {
         <Route path="/kariyer" element={<CareersPage />} />
         <Route path="/projeler" element={<ProjectsPage />} />
         <Route path="/sponsorlar" element={<SponsorsPage />} />
+        <Route path="/biz-kimiz" element={<TeamPage />} />
         <Route path="/kvkk" element={<KvkkPage />} />
         <Route path="/kvkk-aydinlatma-metni" element={<KvkkPage />} />
         <Route path="/admin" element={<AdminPage />} />

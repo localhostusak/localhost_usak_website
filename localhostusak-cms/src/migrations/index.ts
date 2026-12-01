@@ -4,6 +4,7 @@ import * as migration_20260928_192652_reconcile_schema_drift from './20260928_19
 import * as migration_20260928_200754_add_team_members from './20260928_200754_add_team_members';
 import * as migration_20260929_074024_add_event_status_open_closed_and_recap_url from './20260929_074024_add_event_status_open_closed_and_recap_url';
 import * as migration_20261013_144250_add_event_format_and_modality from './20261013_144250_add_event_format_and_modality';
+import * as migration_20261201_181500_enhance_team_members from './20261201_181500_enhance_team_members';
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261013_144250_add_event_format_and_modality.up,
     down: migration_20261013_144250_add_event_format_and_modality.down,
     name: '20261013_144250_add_event_format_and_modality'
+  },
+  {
+    up: migration_20261201_181500_enhance_team_members.up,
+    down: migration_20261201_181500_enhance_team_members.down,
+    name: '20261201_181500_enhance_team_members',
   },
 ];

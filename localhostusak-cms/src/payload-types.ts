@@ -451,11 +451,15 @@ export interface TeamMember {
   name: string;
   category: 'founder' | 'core' | 'contributor';
   title?: string | null;
+  occupation?: string | null;
   avatar?: (number | null) | Media;
+  avatarUrl?: string | null;
   bio?: string | null;
-  github?: string | null;
   linkedin?: string | null;
+  github?: string | null;
+  instagram?: string | null;
   x?: string | null;
+  website?: string | null;
   /**
    * Sıralama önceliği (Küçük sayılar önce çıkar)
    */
@@ -762,11 +766,15 @@ export interface TeamMembersSelect<T extends boolean = true> {
   name?: T;
   category?: T;
   title?: T;
+  occupation?: T;
   avatar?: T;
+  avatarUrl?: T;
   bio?: T;
-  github?: T;
   linkedin?: T;
+  github?: T;
+  instagram?: T;
   x?: T;
+  website?: T;
   sortOrder?: T;
   isActive?: T;
   updatedAt?: T;

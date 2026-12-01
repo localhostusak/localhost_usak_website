@@ -144,6 +144,13 @@ export const Navbar: React.FC = () => {
           >
             Sponsorlar
           </Link>
+          <Link
+            to="/biz-kimiz"
+            id="nav-link-team"
+            className={`nav-link ${isActive('/biz-kimiz') ? 'active' : ''}`}
+          >
+            Biz Kimiz
+          </Link>
         </nav>
 
         {/* Action Buttons Column */}
@@ -361,6 +368,21 @@ export const Navbar: React.FC = () => {
             }}
           >
             Sponsorlar
+          </Link>
+          <Link
+            to="/biz-kimiz"
+            onClick={() => setMobileMenuOpen(false)}
+            style={{
+              color: isActive('/biz-kimiz') ? 'var(--accent-primary)' : 'var(--text-secondary)',
+              minHeight: '44px',
+              display: 'flex',
+              alignItems: 'center',
+              textDecoration: 'none',
+              fontSize: '1.05rem',
+              fontWeight: isActive('/biz-kimiz') ? 700 : 500,
+            }}
+          >
+            Biz Kimiz
           </Link>
 
           {/* Mobile WhatsApp CTA Button */}

@@ -34,6 +34,13 @@
     "legacyTitle": "Sponsorlarımız & Destekçiler — localhostusak",
     "legacyDescription": "Uşak teknoloji topluluğu sponsorları ve kurumsal destekçileri."
   },
+  "/biz-kimiz": {
+    "title": "Biz Kimiz? Ekibimiz ve Topluluk Elçilerimiz | localhostusak",
+    "description": "Localhost Uşak teknoloji ve yazılım topluluğunu büyüten kurucu ortaklarımız, topluluk yöneticilerimiz ve topluluk elçilerimizle tanışın.",
+    "lang": "tr",
+    "legacyTitle": "Biz Kimiz — localhostusak",
+    "legacyDescription": "Localhost Uşak kurucuları, topluluk yöneticileri ve topluluk elçileri."
+  },
   "/kvkk": {
     "title": "KVKK Aydınlatma Metni ve Muvafakatname | localhostusak",
     "description": "Localhost Uşak Teknoloji ve Yazılım Topluluğu 6698 sayılı KVKK kapsamındaki kişisel verilerin korunması aydınlatma metni ve etkinlik muvafakatnamesi.",
