@@ -1,13 +1,18 @@
 import type { CollectionConfig } from 'payload'
 
+// Ekip profilleri herkese açık okunabilir tutulur; panel giriş hesabı olan Users koleksiyonu ayrı kalır.
 export const TeamMembers: CollectionConfig = {
   slug: 'team-members',
+  labels: {
+    singular: 'Ekip Üyesi',
+    plural: 'Ekip Üyeleri',
+  },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'category', 'sortOrder', 'isActive'],
+    defaultColumns: ['name', 'category', 'title', 'occupation', 'sortOrder', 'isActive'],
   },
   access: {
-    read: () => true, // Frontend ekip üyelerini herkese açık olarak okuyabilir
+    read: () => true,
     create: ({ req: { user } }) => Boolean(user),
     update: ({ req: { user } }) => Boolean(user),
     delete: ({ req: { user } }) => Boolean(user),
@@ -25,16 +30,22 @@ export const TeamMembers: CollectionConfig = {
       required: true,
       defaultValue: 'contributor',
       label: 'Kategori',
+      // Eski migration enum'larını bozmamak için DB değerlerini sabit tutup sadece etiketleri güncelliyoruz.
       options: [
-        { label: 'Kurucu', value: 'founder' },
-        { label: 'Çekirdek Ekip (Yönetim)', value: 'core' },
-        { label: 'Gönüllü / Katkı Sağlayan', value: 'contributor' },
+        { label: 'Co-Founder (Kurucu Ortak)', value: 'founder' },
+        { label: 'Topluluk Yöneticisi', value: 'core' },
+        { label: 'Topluluk Elçisi', value: 'contributor' },
       ],
     },
     {
       name: 'title',
       type: 'text',
-      label: 'Unvan / Rol',
+      label: 'Topluluk Rolü',
+    },
+    {
+      name: 'occupation',
+      type: 'text',
+      label: 'Meslek / Uzmanlık (Ne İş Yaptığı)',
     },
     {
       name: 'avatar',
@@ -43,14 +54,23 @@ export const TeamMembers: CollectionConfig = {
       label: 'Profil Fotoğrafı',
     },
     {
+      name: 'avatarUrl',
+      type: 'text',
+      label: 'Harici Profil Fotoğrafı URL (Opsiyonel)',
+    },
+    {
+      name: 'teamProfilePreview',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '@/components/TeamProfilePreview#TeamProfilePreview',
+        },
+      },
+    },
+    {
       name: 'bio',
       type: 'textarea',
       label: 'Kısa Tanıtım',
-    },
-    {
-      name: 'github',
-      type: 'text',
-      label: 'GitHub',
     },
     {
       name: 'linkedin',
@@ -58,9 +78,24 @@ export const TeamMembers: CollectionConfig = {
       label: 'LinkedIn',
     },
     {
+      name: 'github',
+      type: 'text',
+      label: 'GitHub',
+    },
+    {
+      name: 'instagram',
+      type: 'text',
+      label: 'Instagram',
+    },
+    {
       name: 'x',
       type: 'text',
       label: 'X (Twitter)',
+    },
+    {
+      name: 'website',
+      type: 'text',
+      label: 'Web Sitesi / Portfolyo',
     },
     {
       name: 'sortOrder',
@@ -74,7 +109,7 @@ export const TeamMembers: CollectionConfig = {
     {
       name: 'isActive',
       type: 'checkbox',
-      defaultValue: false,
+      defaultValue: true,
       label: 'Yayında mı?',
       admin: {
         description: 'Kişinin yayın izni alındıktan sonra işaretleyin.',

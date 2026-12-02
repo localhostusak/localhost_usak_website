@@ -244,6 +244,47 @@ async function seed() {
     }
   }
 
+  // 6b. Team Members (Biz Kimiz)
+  const teamMembersDataPath = path.resolve(dirname, '../../localhostusak-web/src/data/teamMembers.json')
+  if (fs.existsSync(teamMembersDataPath)) {
+    const teamMembersData = JSON.parse(fs.readFileSync(teamMembersDataPath, 'utf-8'))
+    for (const m of teamMembersData) {
+      const existing = await payload.find({
+        collection: 'team-members',
+        where: {
+          name: {
+            equals: m.name,
+          },
+        },
+        limit: 1,
+      })
+
+      if (existing.docs.length === 0) {
+        await payload.create({
+          collection: 'team-members',
+          data: {
+            name: m.name,
+            category: m.category || 'contributor',
+            title: m.title,
+            occupation: m.occupation,
+            avatarUrl: m.avatarUrl,
+            bio: m.bio,
+            linkedin: m.linkedin,
+            github: m.github,
+            instagram: m.instagram,
+            x: m.x,
+            website: m.website,
+            sortOrder: m.sortOrder ?? 0,
+            isActive: m.isActive !== false,
+          },
+        })
+        console.log(`  ✓ Ekip Üyesi eklendi: [${m.category}] ${m.name}`)
+      } else {
+        console.log(`  - Ekip Üyesi zaten mevcut: ${m.name}`)
+      }
+    }
+  }
+
   // 7. Site Settings (Global)
   console.log('  -> Site Ayarları (Global) kontrol ediliyor...')
   try {

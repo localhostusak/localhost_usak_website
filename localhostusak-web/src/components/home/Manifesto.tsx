@@ -387,20 +387,36 @@ export const Manifesto: React.FC = () => {
                   Uşak'taki bir sonraki fiziksel buluşmayı incele.
                 </div>
               </div>
-              <Link
-                to="/etkinlikler"
-                className="btn btn-sm btn-primary"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  padding: '0.4rem 0.85rem',
-                  fontSize: '0.8rem',
-                }}
-              >
-                <span>Buluşmaları Gör</span>
-                <ArrowRight size={14} />
-              </Link>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <Link
+                  to="/biz-kimiz"
+                  className="btn btn-sm btn-secondary"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.35rem',
+                    padding: '0.4rem 0.85rem',
+                    fontSize: '0.8rem',
+                  }}
+                >
+                  <span>Ekibimizi Tanı</span>
+                  <ArrowRight size={14} />
+                </Link>
+                <Link
+                  to="/etkinlikler"
+                  className="btn btn-sm btn-primary"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.35rem',
+                    padding: '0.4rem 0.85rem',
+                    fontSize: '0.8rem',
+                  }}
+                >
+                  <span>Buluşmaları Gör</span>
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

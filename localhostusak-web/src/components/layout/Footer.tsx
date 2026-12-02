@@ -98,6 +98,9 @@ export const Footer: React.FC = () => {
                 <Link to="/sponsorlar" style={{ color: 'inherit' }}>Sponsorlarımız</Link>
               </li>
               <li>
+                <Link to="/biz-kimiz" style={{ color: 'inherit' }}>Biz Kimiz</Link>
+              </li>
+              <li>
                 <Link to="/kvkk" style={{ color: 'inherit' }}>KVKK & Aydınlatma</Link>
               </li>
             </ul>

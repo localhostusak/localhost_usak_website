@@ -2,6 +2,10 @@ import type { CollectionConfig } from 'payload'
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: {
+    singular: 'Medya',
+    plural: 'Medyalar',
+  },
   access: {
     read: () => true,
     create: ({ req: { user } }) => Boolean(user),
@@ -13,7 +17,12 @@ export const Media: CollectionConfig = {
       name: 'alt',
       type: 'text',
       required: true,
+      label: 'Alternatif Metin (Alt)',
     },
   ],
-  upload: true,
+  upload: {
+    crop: true,
+    focalPoint: true,
+    mimeTypes: ['image/*'],
+  },
 }

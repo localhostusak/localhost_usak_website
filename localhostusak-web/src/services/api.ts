@@ -2,7 +2,9 @@ import { EventItem, EventType } from '../types/event';
 import { CareerItem } from '../types/career';
 import { ProjectItem } from '../types/project';
 import { SponsorItem } from '../types/sponsor';
+import { TeamCategory, TeamMemberItem } from '../types/team';
 import { MOCK_SPONSORS } from '../data/mockSponsors';
+import teamMembersFallback from '../data/teamMembers.json';
 import { isUpcomingGroup } from '../utils/eventStatus';
 import { CommunityLinks, normalizeCommunityLinkKey } from '../constants/links';
 
@@ -251,6 +253,80 @@ async function loadSponsors(): Promise<SponsorItem[]> {
     return items;
   } catch {
     return MOCK_SPONSORS;
+  }
+}
+
+// Ekip listesi için modül önbelleği (sayfa geçişlerinde tekrar istek atılmaz)
+const TEAM_CACHE_TTL_MS = 5 * 60 * 1000;
+let teamCache: { items: TeamMemberItem[]; at: number } | null = null;
+let teamRequest: Promise<TeamMemberItem[]> | null = null;
+
+function normalizeTeamCategory(category: unknown): TeamCategory {
+  if (category === 'founder' || category === 'core' || category === 'contributor') {
+    return category;
+  }
+  return 'contributor';
+}
+
+function normalizeTeamMemberDoc(doc: any, idx: number): TeamMemberItem {
+  const avatarObj = typeof doc.avatar === 'object' && doc.avatar ? doc.avatar : null;
+  return {
+    id: doc.id ?? `fallback-${idx + 1}`,
+    name: doc.name,
+    category: normalizeTeamCategory(doc.category),
+    title: doc.title || undefined,
+    occupation: doc.occupation || undefined,
+    avatarUrl: normalizeMediaUrl(doc.avatar, doc.avatarUrl),
+    avatarFocalX: typeof avatarObj?.focalX === 'number' ? avatarObj.focalX : undefined,
+    avatarFocalY: typeof avatarObj?.focalY === 'number' ? avatarObj.focalY : undefined,
+    bio: doc.bio || undefined,
+    linkedin: configuredUrl(doc.linkedin) ? doc.linkedin : undefined,
+    github: configuredUrl(doc.github) ? doc.github : undefined,
+    instagram: configuredUrl(doc.instagram) ? doc.instagram : undefined,
+    x: configuredUrl(doc.x) ? doc.x : undefined,
+    website: configuredUrl(doc.website) ? doc.website : undefined,
+    sortOrder: doc.sortOrder ?? idx,
+    isActive: doc.isActive !== false,
+  };
+}
+
+const FALLBACK_TEAM_MEMBERS: TeamMemberItem[] = (teamMembersFallback as any[]).map(normalizeTeamMemberDoc);
+
+export function getCachedTeamMembers(): TeamMemberItem[] | undefined {
+  if (teamCache && Date.now() - teamCache.at < TEAM_CACHE_TTL_MS) {
+    return teamCache.items;
+  }
+  return undefined;
+}
+
+export function fetchTeamMembers(): Promise<TeamMemberItem[]> {
+  const cached = getCachedTeamMembers();
+  if (cached) return Promise.resolve(cached);
+  if (!teamRequest) {
+    teamRequest = loadTeamMembers().finally(() => {
+      teamRequest = null;
+    });
+  }
+  return teamRequest;
+}
+
+async function loadTeamMembers(): Promise<TeamMemberItem[]> {
+  try {
+    const res = await fetch(`${API_BASE}/team-members?limit=100&where[isActive][equals]=true&sort=sortOrder`);
+    if (!res.ok) return FALLBACK_TEAM_MEMBERS;
+    const data = await res.json();
+    const docs = Array.isArray(data) ? data : data.docs || [];
+
+    if (docs.length === 0) {
+      return FALLBACK_TEAM_MEMBERS;
+    }
+
+    const items: TeamMemberItem[] = docs.map(normalizeTeamMemberDoc);
+    // Yalnızca canlı API yanıtını önbelleğe alıyoruz; hata durumunda fallback sabitlenmesin.
+    teamCache = { items, at: Date.now() };
+    return items;
+  } catch {
+    return FALLBACK_TEAM_MEMBERS;
   }
 }
 
