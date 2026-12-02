@@ -269,6 +269,7 @@ function normalizeTeamCategory(category: unknown): TeamCategory {
 }
 
 function normalizeTeamMemberDoc(doc: any, idx: number): TeamMemberItem {
+  const avatarObj = typeof doc.avatar === 'object' && doc.avatar ? doc.avatar : null;
   return {
     id: doc.id ?? `fallback-${idx + 1}`,
     name: doc.name,
@@ -276,6 +277,8 @@ function normalizeTeamMemberDoc(doc: any, idx: number): TeamMemberItem {
     title: doc.title || undefined,
     occupation: doc.occupation || undefined,
     avatarUrl: normalizeMediaUrl(doc.avatar, doc.avatarUrl),
+    avatarFocalX: typeof avatarObj?.focalX === 'number' ? avatarObj.focalX : undefined,
+    avatarFocalY: typeof avatarObj?.focalY === 'number' ? avatarObj.focalY : undefined,
     bio: doc.bio || undefined,
     linkedin: configuredUrl(doc.linkedin) ? doc.linkedin : undefined,
     github: configuredUrl(doc.github) ? doc.github : undefined,

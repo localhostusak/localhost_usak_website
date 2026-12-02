@@ -4,6 +4,8 @@ import { TeamCategory } from '../../types/team';
 interface TeamMemberAvatarProps {
   name: string;
   avatarUrl?: string;
+  focalX?: number;
+  focalY?: number;
   category: TeamCategory;
   size?: 'sm' | 'md' | 'lg';
   priority?: boolean;
@@ -22,6 +24,8 @@ function getInitials(name: string): string {
 export const TeamMemberAvatar: React.FC<TeamMemberAvatarProps> = ({
   name,
   avatarUrl,
+  focalX,
+  focalY,
   category,
   size = 'md',
   priority = false,
@@ -34,6 +38,10 @@ export const TeamMemberAvatar: React.FC<TeamMemberAvatarProps> = ({
   }, [avatarUrl]);
 
   const showImage = Boolean(avatarUrl) && !hasError;
+  const objectPosition =
+    typeof focalX === 'number' || typeof focalY === 'number'
+      ? `${typeof focalX === 'number' ? focalX : 50}% ${typeof focalY === 'number' ? focalY : 50}%`
+      : undefined;
 
   return (
     <div className={`team-avatar-frame tier-${category} size-${size}`}>
@@ -45,6 +53,7 @@ export const TeamMemberAvatar: React.FC<TeamMemberAvatarProps> = ({
               src={avatarUrl}
               alt={name}
               className="team-avatar-img"
+              style={objectPosition ? { objectPosition } : undefined}
               loading={priority ? 'eager' : 'lazy'}
               decoding="async"
               onError={() => setHasError(true)}

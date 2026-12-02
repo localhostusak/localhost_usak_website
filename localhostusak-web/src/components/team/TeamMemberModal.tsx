@@ -84,6 +84,8 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                 <TeamMemberAvatar
                   name={member.name}
                   avatarUrl={member.avatarUrl}
+                  focalX={member.avatarFocalX}
+                  focalY={member.avatarFocalY}
                   category={member.category}
                   size="lg"
                   priority

@@ -64,6 +64,8 @@ export const TeamMemberCard: React.FC<TeamMemberCardProps> = ({
         <TeamMemberAvatar
           name={member.name}
           avatarUrl={member.avatarUrl}
+          focalX={member.avatarFocalX}
+          focalY={member.avatarFocalY}
           category={member.category}
           size={featured ? 'md' : 'sm'}
           priority={featured}

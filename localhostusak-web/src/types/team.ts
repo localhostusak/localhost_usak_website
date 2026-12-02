@@ -9,6 +9,8 @@ export interface TeamMemberItem {
   title?: string;
   occupation?: string;
   avatarUrl?: string;
+  avatarFocalX?: number;
+  avatarFocalY?: number;
   bio?: string;
   linkedin?: string;
   github?: string;

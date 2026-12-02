@@ -59,6 +59,15 @@ export const TeamMembers: CollectionConfig = {
       label: 'Harici Profil Fotoğrafı URL (Opsiyonel)',
     },
     {
+      name: 'teamProfilePreview',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '@/components/TeamProfilePreview#TeamProfilePreview',
+        },
+      },
+    },
+    {
       name: 'bio',
       type: 'textarea',
       label: 'Kısa Tanıtım',
